@@ -70,7 +70,7 @@ async function register(req, res) {
                 email: penulis.email 
             },
             process.env.JWT_SECRET,
-            { expiresIn: process.env.JWT_EXPIRES || "id" }
+            { expiresIn: process.env.JWT_EXPIRES || "1d" }
             );
             return res.status(200).json({
             message: "Login berhasil",
