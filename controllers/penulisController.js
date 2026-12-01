@@ -20,5 +20,21 @@ async function registrasi(req, res) {
                     message: "Email sudah terdaftar"
                 });
             }
+
+            const hashedPassword = await bcrypt.hash(password, 10);
+            const penulis = await Penulis.create({
+            nama,
+            email,
+            password: hashedPassword,
+            });
+            return res.status(201).json({
+            message: "Register berhasil",
+            data: { 
+                id: penulis.id, 
+                email: penulis.email },
+            });
+        } catch (err) {
+            return res.status(500).json({ message: error.message });
         }
-}
+        }
+
