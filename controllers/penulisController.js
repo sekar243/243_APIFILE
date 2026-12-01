@@ -63,5 +63,23 @@ async function registrasi(req, res) {
                     });
             }
             
+            const token = jwt.sign(
+            { 
+                id: penulis.id, 
+                nama: penulis.nama,
+                email: penulis.email 
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: process.env.JWT_EXPIRES || "id" }
+            );
+            return res.status(200).json({
+            message: "Login berhasil",
+            token,
+            });
+        } catch (err) {
+            console.error("Error login:", err.message);
+            return res.status(500).json({ message: "Terjadi kesalahan pada server." });
         }
-    };
+        }
+
+module.exports = { register, login };
