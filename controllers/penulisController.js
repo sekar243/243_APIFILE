@@ -38,3 +38,22 @@ async function registrasi(req, res) {
         }
         }
 
+        async function login(req, res) {
+        try {
+            const { email, password } = req.body;
+            if (!email || !password) {
+             return res.status(400).json({
+                 message: "Email dan password wajib diisi." 
+                });
+            }
+
+            const penulis = await Penulis.findOne({ 
+                where: { email } 
+            });
+            if (!penulis) {
+                return res.status(401).json({ 
+                    message: "Email atau password salah." 
+                });
+            }
+
+        }
