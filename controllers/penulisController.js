@@ -56,4 +56,12 @@ async function registrasi(req, res) {
                 });
             }
 
+            const validPassword = await bcrypt.compare(password, penulis.password);
+            if (!validPassword) {
+                return res.status(401).json({
+                     message: "Email atau password salah." 
+                    });
+            }
+            
         }
+    };
