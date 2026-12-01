@@ -12,6 +12,13 @@ async function registrasi(req, res) {
                 });
             }
 
-            
-}
+            const existingPenulis = await Penulis.findOne({ 
+                where: { email } 
+            });
+            if (existingPenulis) {
+                return res.status(400).json({
+                    message: "Email sudah terdaftar"
+                });
+            }
+        }
 }
